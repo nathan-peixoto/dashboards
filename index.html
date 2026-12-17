@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dashboards de Gestão de Suprimentos do Grupo GBS: compras, estoque e borracharia.">
+<meta name="theme-color" content="#262626">
 <title>Dashboards · Gestão de Suprimentos</title>
 <style>
   :root{
@@ -156,6 +158,11 @@
     color: var(--cinza-texto);
     padding: 20px;
   }
+
+  /* Respeita quem pediu menos animações no sistema operacional. */
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -168,7 +175,7 @@
 
 <main>
 
-  <div class="section-title">Compras</div>
+  <div class="section-title" role="heading" aria-level="2">Compras</div>
   <div class="grid">
 
     <!--
@@ -183,7 +190,7 @@
        target="_blank" rel="noopener">
       <div class="card-thumb thumb-compras">
         <span class="thumb-fallback" aria-hidden="true">🛒</span>
-        <img class="thumb-img" src="assets/thumbs/pedidos-compra.png" alt="Prévia do dashboard Pedidos de Compra" onerror="this.remove()">
+        <img class="thumb-img" src="assets/thumbs/pedidos-compra.png" alt="Prévia do dashboard Pedidos de Compra" width="720" height="405" decoding="async" onerror="this.remove()">
       </div>
       <div class="card-body">
         <h3>Pedidos de Compra</h3>
@@ -197,7 +204,7 @@
        target="_blank" rel="noopener">
       <div class="card-thumb thumb-compras">
         <span class="thumb-fallback" aria-hidden="true">🛒</span>
-        <img class="thumb-img" src="assets/thumbs/fluxo-compras.png" alt="Prévia do dashboard Fluxo de Compras" onerror="this.remove()">
+        <img class="thumb-img" src="assets/thumbs/fluxo-compras.png" alt="Prévia do dashboard Fluxo de Compras" width="720" height="405" decoding="async" onerror="this.remove()">
       </div>
       <div class="card-body">
         <h3>Fluxo de Compras</h3>
@@ -211,7 +218,7 @@
        target="_blank" rel="noopener">
       <div class="card-thumb thumb-compras">
         <span class="thumb-fallback" aria-hidden="true">🛒</span>
-        <img class="thumb-img" src="assets/thumbs/compras-pecas.png" alt="Prévia do dashboard Relatório Gerencial" onerror="this.remove()">
+        <img class="thumb-img" src="assets/thumbs/compras-pecas.png" alt="Prévia do dashboard Relatório Gerencial" width="720" height="405" decoding="async" onerror="this.remove()">
       </div>
       <div class="card-body">
         <h3>Relatório Gerencial</h3>
@@ -222,7 +229,7 @@
 
   </div>
 
-  <div class="section-title">Estoque</div>
+  <div class="section-title" role="heading" aria-level="2">Estoque</div>
   <div class="grid">
 
     <a class="card"
@@ -230,7 +237,7 @@
        target="_blank" rel="noopener">
       <div class="card-thumb thumb-estoque">
         <span class="thumb-fallback" aria-hidden="true">📦</span>
-        <img class="thumb-img" src="assets/thumbs/posicao-estoque.png" alt="Prévia do dashboard Posição do Estoque" onerror="this.remove()">
+        <img class="thumb-img" src="assets/thumbs/posicao-estoque.png" alt="Prévia do dashboard Posição do Estoque" width="720" height="405" decoding="async" onerror="this.remove()">
       </div>
       <div class="card-body">
         <h3>Posição do Estoque</h3>
@@ -241,7 +248,7 @@
 
   </div>
 
-  <div class="section-title">Borracharia</div>
+  <div class="section-title" role="heading" aria-level="2">Borracharia</div>
   <div class="grid">
 
     <a class="card"
@@ -249,7 +256,7 @@
        target="_blank" rel="noopener">
       <div class="card-thumb thumb-pneus">
         <span class="thumb-fallback" aria-hidden="true">🛞</span>
-        <img class="thumb-img" src="assets/thumbs/estudo-pneus.png" alt="Prévia do dashboard Estudo de Pneus" onerror="this.remove()">
+        <img class="thumb-img" src="assets/thumbs/estudo-pneus.png" alt="Prévia do dashboard Estudo de Pneus" width="720" height="405" decoding="async" onerror="this.remove()">
       </div>
       <div class="card-body">
         <h3>Estudo de Pneus</h3>

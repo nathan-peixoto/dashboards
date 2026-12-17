@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262626">
+<!-- Abre a conexão com o Power BI antes do script rodar, para o relatório carregar mais cedo. -->
+<link rel="preconnect" href="https://app.powerbi.com">
 <title>Dashboard · Grupo GBS</title>
 <style>
   html, body{
@@ -90,11 +93,20 @@
   </iframe>
 </div>
 
-<div class="erro" id="erroBox">
+<div class="erro" id="erroBox" role="alert">
   <h1>Dashboard não encontrado</h1>
   <p>O identificador informado na URL não corresponde a nenhum relatório cadastrado. Verifique o link ou volte para a página de dashboards.</p>
   <a href="index.html">← Voltar para os dashboards</a>
 </div>
+
+<noscript>
+  <style>.frame-wrap{ display: none; } .erro-js{ display: flex; }</style>
+  <div class="erro erro-js">
+    <h1>JavaScript desativado</h1>
+    <p>Este dashboard precisa de JavaScript para ser exibido. Ative-o nas configurações do navegador e recarregue a página.</p>
+    <a href="index.html">← Voltar para os dashboards</a>
+  </div>
+</noscript>
 
 <script>
   /*
@@ -178,6 +190,7 @@
     frame.setAttribute("title", relatorio.title);
     frame.setAttribute("src", src);
   } else {
+    document.title = "Dashboard não encontrado · Grupo GBS";
     document.getElementById("frameWrap").style.display = "none";
     document.getElementById("erroBox").classList.add("ativo");
   }
