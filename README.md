@@ -5,6 +5,8 @@ Vitrine de dashboards do setor, hospedada gratuitamente via GitHub Pages.
 ## Arquivos
 - `index.html` — página principal com os cards de cada dashboard
 - `viewer.html` — abre o relatório escolhido em tela cheia (`viewer.html?id=...`), com a versão desktop ou mobile conforme o dispositivo
+- `assets/css/tokens.css` — cores, fonte e espaçamentos do design system (Viação Garcia / Grupo GBS)
+- `assets/fonts/` — fonte Montserrat
 - `assets/thumbs/` — miniaturas dos cards (PNG, 720 × 405 px)
 
 ## Como publicar do zero
@@ -48,6 +50,7 @@ git push -u origin main
 ### 5. Adicionar um dashboard
 1. Em `viewer.html`, copie uma entrada da tabela `RELATORIOS` e troque o `id` (a chave), o `title` e os links. Use `srcMobile: null` se não houver versão mobile.
 2. Em `index.html`, copie um bloco `<a class="card">...</a>` inteiro e troque o `href` para `viewer.html?id=SEU_ID`, com o mesmo `id` do passo anterior.
+   A sidebar é montada sozinha a partir dos cards e das seções (`<section class="area">`).
 3. Troque o título, a descrição, o emoji do `thumb-fallback` e o `alt` da imagem.
 4. Salve a miniatura em `assets/thumbs/` e ajuste o `src`. Evite capturas com nomes de pessoas, fornecedores ou valores: o site é público.
 5. Marque o status como `ativo` ou `construcao` e ajuste o texto ("Acessar" ou "Em Construção").

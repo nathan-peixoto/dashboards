@@ -9,6 +9,7 @@
 <!-- Abre a conexão com o Power BI antes do script rodar, para o relatório carregar mais cedo. -->
 <link rel="preconnect" href="https://app.powerbi.com">
 <title>Dashboard · Grupo GBS</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
 <style>
   html, body{
     margin: 0;
@@ -16,8 +17,8 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    background: #262626;
-    font-family: -apple-system, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--color-surface-inverse);
+    font-family: var(--font-sans);
   }
 
   .frame-wrap{
@@ -53,32 +54,43 @@
   /* tela de erro, exibida se o ?id= não existir na tabela de relatórios */
   .erro{
     display: none;
+    box-sizing: border-box;
     height: 100%;
-    color: #F2F2F2;
+    padding: var(--space-7);
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 10px;
+    gap: var(--space-4);
     text-align: center;
-    padding: 24px;
+    color: var(--color-text-inverse);
   }
   .erro h1{
-    font-size: 18px;
-    color: #95C33D;
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
   }
   .erro p{
-    font-size: 14px;
-    color: #B5B5B5;
-    max-width: 420px;
+    margin: 0;
+    max-width: 440px;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--vg-gray-200);
   }
   .erro a{
-    margin-top: 6px;
-    color: #95C33D;
-    font-size: 14px;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-height);
+    margin-top: var(--space-4);
+    padding: 0 var(--space-7);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     text-decoration: none;
   }
-  .erro a:hover, .erro a:focus-visible{ text-decoration: underline; }
+  .erro a:hover{ background: var(--vg-green-200); }
+  .erro a:focus-visible{ outline: var(--border-accent) solid var(--color-text-inverse); outline-offset: 2px; }
   .erro.ativo{ display: flex; }
 </style>
 </head>
