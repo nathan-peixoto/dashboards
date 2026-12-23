@@ -153,6 +153,14 @@
     object-fit: cover;
     object-position: top;
   }
+  /* Ícone próprio do cartão (no lugar da prévia em imagem): identifica o painel sem depender do print */
+  .card-thumb .thumb-icon{
+    width: 96px;
+    height: 96px;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  .card:hover .thumb-icon{ transform: scale(1.06); }
+  @media (prefers-reduced-motion: reduce){ .card:hover .thumb-icon{ transform: none; } }
   .card-body{
     display: flex;
     flex: 1;
@@ -339,8 +347,23 @@
        href="viewer.html?id=posicao-estoque"
        target="_blank" rel="noopener">
       <div class="card-thumb">
-        <span class="thumb-fallback" aria-hidden="true">📦</span>
-        <img class="thumb-img" src="assets/thumbs/posicao-estoque.png" alt="Prévia do dashboard Posição do Estoque" width="720" height="405" decoding="async" onerror="this.remove()">
+        <!-- Ícone próprio do cartão: estante com caixas (posição do estoque) e relógio (histórico diário) -->
+        <svg class="thumb-icon" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Ícone de estante com caixas e relógio">
+          <g fill="none" stroke="#2D2D2D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10V86M84 10V62M12 46H84M12 84H58"/>
+          </g>
+          <g stroke="#2D2D2D" stroke-width="3" stroke-linejoin="round">
+            <rect x="20" y="22" width="24" height="22" rx="2" fill="#96C044"/>
+            <rect x="49" y="28" width="18" height="16" rx="2" fill="#B3E961"/>
+            <rect x="20" y="62" width="18" height="20" rx="2" fill="#B3E961"/>
+            <rect x="42" y="58" width="14" height="24" rx="2" fill="#96C044"/>
+          </g>
+          <g stroke="#2D2D2D" stroke-width="3" stroke-linecap="round">
+            <path d="M32 22V30M58 28V34M29 62V68M49 58V64"/>
+          </g>
+          <circle cx="76" cy="76" r="16" fill="#FFFFFF" stroke="#2D2D2D" stroke-width="4"/>
+          <path d="M76 67V76L82 80" fill="none" stroke="#527C2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
       <div class="card-body">
         <h3>Posição do Estoque</h3>
